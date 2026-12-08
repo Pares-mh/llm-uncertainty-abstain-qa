@@ -1,0 +1,93 @@
+% !TEX program = xelatex
+% English adaptation of the supplied Sichuan University course-paper template.
+% The template license is included in this directory.
+\documentclass[a4paper,UTF8,zihao=-4,fontset=fandol,scheme=plain]{ctexart}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.75cm,bottom=3cm,headsep=0.6cm,footskip=1cm}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\usepackage{fancyhdr}
+\usepackage[sort&compress,bibpunct=half]{gbt7714}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Evaluating Uncertainty Awareness in Large Language Models},
+  pdfauthor={Md Pares Mahmud}}
+\usepackage{cleveref}
+
+\linespread{1.5}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\headheight}{15pt}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\renewcommand{\theequation}{\arabic{section}-\arabic{equation}}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\ctexset{
+  section/aftername={\hspace{1em}},
+  section={format=\centering\zihao{3}\sffamily\bfseries,beforeskip=18pt,afterskip=12pt},
+  subsection/aftername={\hspace{0.6em}},
+  subsection={format=\raggedright\zihao{4}\sffamily\bfseries,beforeskip=13pt,afterskip=4pt}
+}
+\AtBeginDocument{\renewcommand{\refname}{References}}
+\crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\crefname{equation}{Equation}{Equations}
+
+\newcommand{\CourseName}{Software Technology}
+\newcommand{\StudentName}{Md Pares Mahmud}
+\newcommand{\Major}{Software Engineering}
+\newcommand{\StudentID}{}
+\newcommand{\Instructor}{Dr. Hu Dasha}
+\newcommand{\ReportTitle}{Evaluating Uncertainty Awareness in Large Language Models: A Study of Answer Accuracy and Abstention}
+\InputIfFileExists{student.tex}{}{}
+
+\fancypagestyle{scuhead}{%
+  \fancyhf{}%
+  \fancyhead[C]{\zihao{-5}\CourseName{} Course Paper}%
+  \fancyfoot[C]{\zihao{-5}\thepage}%
+  \renewcommand{\headrulewidth}{0.8pt}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\zihao{-5}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\pagestyle{scuhead}
+
+\newcommand{\coverfield}[2]{\textbf{#1} &
+  \underline{\makebox[7.4cm]{\strut #2}}\\}
+\newcommand{\makecover}{%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+      \vspace*{-0.3cm}
+      \includegraphics[width=9.2cm]{figures/SCU_TITLE.png}\par
+      \vspace{0.25cm}
+      {\zihao{4}\sffamily Sichuan University\par}
+      \vspace{1.1cm}
+      {\zihao{1}\sffamily\bfseries Course Paper\par}
+      \vspace{1.5cm}
+      {\zihao{2}\sffamily\bfseries
+       \parbox{0.92\textwidth}{\centering\ReportTitle\par}\par}
+      \vspace{1.25cm}
+      {\zihao{-3}
+      \renewcommand{\arraystretch}{1.35}
+      \begin{tabular}{@{}r@{\hspace{0.8em}}l@{}}
+        \coverfield{Course}{\CourseName}
+        \coverfield{School}{School of Computer Science}
+        \coverfield{Major}{\Major}
+        \coverfield{Student}{\StudentName}
+        \coverfield{Student ID}{\StudentID}
+        \coverfield{Instructor}{\Instructor}
+      \end{tabular}\par}
+      \vfill
+      {\zihao{4}December 2026\par}
+      \vspace{1cm}
+    \end{center}
+  \end{titlepage}}
+

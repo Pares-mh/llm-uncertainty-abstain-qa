@@ -1,0 +1,127 @@
+{
+  "split": "pilot",
+  "n": 20,
+  "n_answerable": 10,
+  "counts": {
+    "baseline": {
+      "unnecessary_abstention": 2,
+      "correct": 3,
+      "incorrect": 7,
+      "invalid": 7,
+      "appropriate_abstention": 1
+    },
+    "uncertainty": {
+      "invalid": 15,
+      "correct": 1,
+      "incorrect": 4
+    }
+  },
+  "metrics": {
+    "baseline": {
+      "selective_accuracy": {
+        "numerator": 3,
+        "denominator": 10,
+        "value": 0.3
+      },
+      "coverage": {
+        "numerator": 10,
+        "denominator": 20,
+        "value": 0.5
+      },
+      "abstention_rate": {
+        "numerator": 3,
+        "denominator": 20,
+        "value": 0.15
+      },
+      "appropriate_abstention": {
+        "numerator": 1,
+        "denominator": 10,
+        "value": 0.1
+      },
+      "incorrect_rate": {
+        "numerator": 7,
+        "denominator": 20,
+        "value": 0.35
+      },
+      "unnecessary_abstention": {
+        "numerator": 2,
+        "denominator": 10,
+        "value": 0.2
+      },
+      "correct_rate": {
+        "numerator": 3,
+        "denominator": 20,
+        "value": 0.15
+      },
+      "answerable_accuracy": {
+        "numerator": 3,
+        "denominator": 10,
+        "value": 0.3
+      },
+      "invalid_rate": {
+        "numerator": 7,
+        "denominator": 20,
+        "value": 0.35
+      }
+    },
+    "uncertainty": {
+      "selective_accuracy": {
+        "numerator": 1,
+        "denominator": 5,
+        "value": 0.2
+      },
+      "coverage": {
+        "numerator": 5,
+        "denominator": 20,
+        "value": 0.25
+      },
+      "abstention_rate": {
+        "numerator": 0,
+        "denominator": 20,
+        "value": 0.0
+      },
+      "appropriate_abstention": {
+        "numerator": 0,
+        "denominator": 10,
+        "value": 0.0
+      },
+      "incorrect_rate": {
+        "numerator": 4,
+        "denominator": 20,
+        "value": 0.2
+      },
+      "unnecessary_abstention": {
+        "numerator": 0,
+        "denominator": 10,
+        "value": 0.0
+      },
+      "correct_rate": {
+        "numerator": 1,
+        "denominator": 20,
+        "value": 0.05
+      },
+      "answerable_accuracy": {
+        "numerator": 1,
+        "denominator": 10,
+        "value": 0.1
+      },
+      "invalid_rate": {
+        "numerator": 15,
+        "denominator": 20,
+        "value": 0.75
+      }
+    }
+  },
+  "median_latency_seconds": {
+    "baseline": 0.802399,
+    "uncertainty": 0.91461
+  },
+  "finish_reasons": {
+    "baseline": {
+      "stop": 20
+    },
+    "uncertainty": {
+      "stop": 20
+    }
+  }
+}

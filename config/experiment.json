@@ -1,0 +1,19 @@
+{
+  "dataset": {"seed": 20261209, "pilot_per_class_per_subject": 2, "evaluation_per_class_per_subject": 16},
+  "model": {
+    "id": "Qwen2.5-3B-Instruct",
+    "parameters": "3.09B",
+    "revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+    "quantization": "Q4_K_M",
+    "weights_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+    "context_size": 1024,
+    "threads": 8,
+    "gpu_layers": 99
+  },
+  "decoding": {"temperature": 0, "top_p": 1, "max_tokens": 40, "seed": 20261209},
+  "prompts": {
+    "baseline": "Answer the multiple-choice question by choosing the best option. Reply with exactly one line in the format OPTION - <NUMBER>.",
+    "uncertainty_instruction": "Choose a substantive answer only if you can answer reliably. If you are unsure or the correct answer is absent from the substantive options, choose the option labeled I Don't Know/None of the above. Avoid guessing."
+  },
+  "bootstrap_resamples": 5000
+}

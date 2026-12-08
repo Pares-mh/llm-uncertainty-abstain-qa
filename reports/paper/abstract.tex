@@ -1,0 +1,12 @@
+This study evaluates whether explicit uncertainty instructions change the
+answering behavior of a pretrained language model. Qwen2.5-3B-Instruct was
+tested on 160 held-out multiple-choice questions from the published
+Abstain-QA benchmark after a separate 20-item pilot. Baseline and
+uncertainty-aware prompting used identical items, choices, and decoding
+settings. Appropriate abstention rose from 21 to 26 of 80 unanswerable
+items, with a paired difference of 6.25 percentage points and a 95\%
+bootstrap interval from $-3.75$ to 16.25 points. Incorrect answers fell
+from 83 to 69 out of 160 items. Correct answers changed from 35 to 34,
+and invalid replies rose from 8 to 18. The uncertainty-aware prompt
+changed the mix of returned decisions. The reduction in incorrect
+answers was smaller when invalid replies were also counted as failures.

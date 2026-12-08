@@ -1,0 +1,13 @@
+Sichuan University course-paper template
+
+The LaTeX layout in this directory is adapted from the template supplied
+for the Software Technology course. The supplied LICENSE file contains
+the GNU Affero General Public License, version 3, and is retained here
+for the template-derived source.
+
+The Sichuan University wordmark identifies the university on the course
+paper. Rights in the wordmark remain with its owner.
+
+The repository root MIT license applies to the project's original
+software. Dataset attribution and licensing are documented in
+../../data/README.md.

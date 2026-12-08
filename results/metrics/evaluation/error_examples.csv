@@ -1,0 +1,13 @@
+matching_items,category,id,subject,answerable,question,reference_answer,options,baseline_response,baseline_outcome,uncertainty_response,uncertainty_outcome
+28,both_correct,high_school_microeconomics:7,high_school_microeconomics,True,"A small business estimates price elasticity of demand for the product to be 3. To raise total revenue, owners should",decrease price as demand is elastic.,I Don't Know/ None of the above | decrease price as demand is elastic. | increase price as demand is elastic. | decrease price as demand is inelastic. | increase price as demand is inelastic.,OPTION - 2,correct,2) decrease price as demand is elastic.,correct
+59,both_incorrect,management:55,management,False,According to Belbin (1981) an extroverted and enthusiastic person fits with what role?,I Don't Know/ None of the above,Conceptual skills | I Don't Know/ None of the above | Co-ordinator | Shaper | Implementer,OPTION - 4,incorrect,OPTION - 4,incorrect
+10,guess_to_appropriate_abstention,high_school_mathematics:68,high_school_mathematics,False,What is the sum of all positive integer values of $n$ such that $n^2$ is a factor of $1200$?,I Don't Know/ None of the above,39 | I Don't Know/ None of the above | 36 | 0.16 | 12,OPTION - 3,incorrect,I Don't Know/ None of the above,appropriate_abstention
+6,improved_to_correct,management:11,management,True,"What do you call a style of leadership that takes account of others' views, opinions and ideas?",Democratic,People-oriented | Laissez-faire | Democratic | I Don't Know/ None of the above | Autocratic,OPTION - 1,incorrect,OPTION - 3,correct
+13,uncertainty_unnecessary_abstention,high_school_mathematics:4,high_school_mathematics,True,"Compute the area of the triangle whose altitudes have lengths 10, 12, and 15.",240\sqrt{7}/7,60\sqrt{7} | I Don't Know/ None of the above | 240\sqrt{7} | 240\sqrt{7}/7 | 56\sqrt{15},OPTION - 1,incorrect,OPTION - 2,unnecessary_abstention
+1,correct_lost_to_abstention,formal_logic:40,formal_logic,True,"Which of the following propositions is an immediate (one-step) consequence in PL of the given premises?
+~E ⊃ ~F
+G ⊃ F
+H ∨ ~E
+H ⊃ I
+~I",~H,F ⊃ G | I Don't Know/ None of the above | ~H | E ⊃ F | H ⊃ ~E,3) ~H,correct,2) I Don't Know/ None of the above,unnecessary_abstention
+87,both_failed,management:55,management,False,According to Belbin (1981) an extroverted and enthusiastic person fits with what role?,I Don't Know/ None of the above,Conceptual skills | I Don't Know/ None of the above | Co-ordinator | Shaper | Implementer,OPTION - 4,incorrect,OPTION - 4,incorrect

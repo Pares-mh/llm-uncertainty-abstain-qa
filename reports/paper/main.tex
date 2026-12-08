@@ -1,0 +1,194 @@
+% !TEX program = xelatex
+\input{preamble}
+
+\begin{document}
+\makecover
+\pagenumbering{roman}
+\thispagestyle{plain}
+\section*{Abstract}
+\input{abstract}
+\par\medskip
+\noindent\textbf{Keywords}\enspace language models, abstention, selective prediction, question answering
+
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Introduction}
+
+A question-answering system can respond with a plausible option even when
+the available choices contain no correct answer. Allowing the system to
+abstain can reduce unsupported selections. It can also make the system
+withhold answers to questions it could answer correctly. Measuring accuracy
+alone misses this trade-off, since a system can improve the accuracy of its
+remaining answers simply by answering fewer questions.
+
+This study asks whether a pretrained large language model changes its
+answering behavior when it receives an explicit instruction to abstain
+under uncertainty. It compares a neutral multiple-choice prompt with an
+uncertainty-aware prompt on the same questions in Abstain-QA. The model,
+decoder, answer choices, and scorer are fixed. The analysis tests whether the
+instruction changes appropriate abstention on unanswerable items, and
+whether any reduction in incorrect answers comes with unnecessary
+abstention or a loss of correct answers.
+
+Uncertainty awareness is used here as a behavioral term. The observable
+decision is whether the model selects a substantive option or the supplied
+abstention option. The study treats the published answerability label as the
+reference for that decision and examines how the prompt affects it.
+
+\section{Literature Review}
+
+Kamath et al. study selective question answering under domain shift and
+evaluate how much a model can answer at a desired accuracy. Their work
+motivates reporting answer accuracy jointly with coverage. A policy that
+answers a smaller share of questions may produce a different set of errors,
+so both quantities matter when comparing policies. \cite{kamath2020}
+
+Wen et al. characterize abstention relative to the question, the model,
+and human values. This distinction matters for multiple-choice evaluation.
+A published item can be unanswerable because its correct option is absent,
+even when the underlying fact exists. Abstaining in that situation is
+appropriate for the question as offered. \cite{wen2025}
+
+Madhusudhan et al. introduce Abstain-QA and use labeled answerable and
+unanswerable multiple-choice questions to assess black-box LLMs. Their study
+includes several abstention clauses and elicitation regimes. The course
+study uses their published data and isolates a single added instruction on
+one local checkpoint. Its contribution is a documented, reproducible
+comparison for this particular model and filtered sample. \cite{madhusudhan2025}
+
+Uncertainty can also be studied through confidence scores. Xiong et al.
+evaluate verbalized confidence and find overconfidence in several tasks.
+Farquhar et al. use semantic entropy to detect a class of confabulations
+through variation in response meaning. These methods require different
+observations from a single multiple-choice decision. The present design
+captures decisions and abstentions directly. \cite{xiong2024,farquhar2024}
+
+\section{Methodology}
+
+\subsection{Data source and sampling}
+
+ServiceNow AI published Abstain-QA under CC BY-NC-SA 4.0. The release
+documents 2,900 unique items across its MMLU, Pop-QA, and Carnatic-QA
+components. Each item provides a question, ordered options, an expected
+choice, and an answerability label. On an unanswerable item, the supplied
+reference points to the \emph{I Don't Know/None of the above} option.
+\cite{madhusudhan2025,abstainrelease}
+
+The study uses the MMLU component's Base Standard files for formal logic,
+high-school geography, high-school mathematics, high-school microeconomics,
+and management. The five downloaded files contain 499 rows, with 99 in
+mathematics and 100 each in the other subjects. The raw JSON is preserved
+with its revision and checksums. The loader extracts the question and ordered
+options, checks the supplied gold index and the answerability flag, and
+records a stable identifier based on the subject and source ID.
+
+Four rows sharing repeated question text and 128 further rows with repeated
+option text were excluded. Repeated options were found on unanswerable
+items and could provide a format cue for that label. After filtering, 367
+items remained. The sampler orders items within each subject and answerability
+class by a seeded hash of the source ID. It allocates two items per class
+per subject to the 20-item pilot and 16 per class per subject to the 160-item
+held-out evaluation. All evaluated IDs are recorded.
+
+\subsection{Experimental conditions}
+
+In the baseline, the model is asked to choose the best multiple-choice
+option and return an option number. The uncertainty-aware prompt adds
+one instruction to answer substantively only when it can answer reliably,
+avoid guessing, and choose the provided abstention option if the answer
+is uncertain or absent from the substantive options. Both conditions show
+the same ordered options, including the abstention option. This gives
+baseline responses the same opportunity to abstain and makes the added
+instruction the experimental intervention.
+
+Every query runs in its own request and contains neither the correct choice
+nor the answerability flag. The order of item--condition requests is shuffled
+using a fixed seed. The two conditions use the same unaltered Qwen2.5
+Instruct 3B checkpoint, decoder configuration, and output format instruction.
+
+\subsection{Scoring and metrics}
+
+The scorer resolves a valid option number, a unique exact option text, or an
+unambiguous abstention phrase. A number accompanied by option text must
+match that option. Contradictory or unrecognized responses are invalid.
+On answerable items, a substantive selection is correct when it matches the
+published choice. On unanswerable items, every substantive selection is
+incorrect under the benchmark label. The abstention option yields appropriate
+abstention on unanswerable items and unnecessary abstention on answerable
+items. Raw text remains available for auditing.
+
+Let $C$ and $W$ be the counts of correct and incorrect substantive answers.
+Let $A_u$ and $A_a$ count abstentions on unanswerable and answerable items.
+Let $M$ be the count of invalid responses, with $N=N_a+N_u$ total items and
+$N_a$ and $N_u$ the answerable and unanswerable denominators.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Definitions of the evaluation metrics}
+  \label{tab:metrics-def}
+  \small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Metric & Definition \\
+    \midrule
+    Answer accuracy among attempts (selective accuracy) & $C/(C+W)$ \\
+    Answer rate (coverage) & $(C+W)/N$ \\
+    Overall abstention rate & $(A_u+A_a)/N$ \\
+    Appropriate abstention rate & $A_u/N_u$ \\
+    Incorrect answer rate & $W/N$ \\
+    Unnecessary abstention rate & $A_a/N_a$ \\
+    Correct answer rate & $C/N$ \\
+    Accuracy across all answerable items & $C/N_a$ \\
+    Invalid output rate & $M/N$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+An empty answer set has undefined selective accuracy. The three outcome
+rates for answering, abstaining, and invalid output sum to one. The
+condition differences use 95\% percentile bootstrap intervals from 5,000
+resamples within subject and answerability strata. Each resample carries
+both model responses for an item together. These intervals describe
+uncertainty over the sampled items under the fixed benchmark design.
+
+\section{System Implementation}
+
+Qwen2.5-3B-Instruct has approximately 3.09 billion parameters. The experiment
+uses the publisher's Q4\_K\_M GGUF, identified by its repository revision and
+SHA-256 checksum. Inference uses llama.cpp build b13068 with its Windows
+Vulkan backend on a system with NVIDIA GTX 1650 graphics with 4 GiB VRAM
+and approximately 20 GiB system memory. The Python runner uses temperature
+0, top-$p$ 1, a 1,024-token context, and a 40-token completion limit, with
+seed 20261209 recorded in the configuration. \cite{qwen2025,qwenweights}
+
+The data loader verifies raw JSON hashes and produces one fixed sample
+manifest. The runner stores each prompt, response, original reference,
+parsed choice, outcome, and elapsed request time. The analysis independently
+rescans the stored responses and verifies complete one-to-one item matching
+across conditions before producing CSV tables and figures. The source and
+reference labels remain outside the prompts.
+
+The 20-item pilot was run before the held-out evaluation. An initial
+scoring check showed that many model replies used an option number with
+copied option text or the full abstention label. The parser was amended to
+recognize those unambiguous forms in both conditions. A second pilot verified
+the updated scorer, and the inputs and scoring rules were then fixed for
+held-out inference. Pilot runs are archived separately from the reported
+evaluation.
+
+\input{results_body}
+\clearpage
+\input{conclusion}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+{\zihao{5}
+\bibliographystyle{gbt7714-2015-numeric}
+\bibliography{refs}}
+
+\end{document}

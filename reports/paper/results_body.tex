@@ -1,0 +1,118 @@
+\section{Experimental Results and Analysis}
+
+\subsection{Accuracy, coverage, and abstention}
+
+The evaluation contains 320 saved responses across the two conditions.
+In \cref{tab:results}, the uncertainty instruction reduced coverage from
+118 to 103 of 160 items. Incorrect answers fell from 83 to 69, while
+correct answers changed from 35 to 34. Accuracy among attempted answers
+was 29.7\% under the baseline and 33.0\% under the uncertainty-aware prompt.
+The estimated difference was 3.35 percentage points, with a 95\% paired
+bootstrap interval of $[-2.23,9.08]$ points.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Held-out performance by prompting condition}
+  \label{tab:results}
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Metric & Baseline (\%) & Uncertainty (\%) & Change (pp) \\
+    \midrule
+    \input{generated/metrics_rows.tex}
+  \end{tabular}
+  \par\smallskip
+  \parbox{0.95\textwidth}{\footnotesize Changes are uncertainty-aware minus baseline.
+  The held-out sample has 80 answerable and 80 unanswerable items.}
+\end{table}
+
+Appropriate abstention rose from 21 to 26 cases among the 80 unanswerable
+items. The difference of 6.25 points has a 95\% interval of
+$[-3.75,16.25]$ points, so the estimate is imprecise. Both conditions
+returned 13 unnecessary abstentions among the 80 answerable items.
+The transitions reveal differences hidden by those totals. Ten baseline
+incorrect answers became appropriate abstentions. Of the baseline's
+appropriate abstentions, two became incorrect replies and four became
+invalid replies.
+The grouped plots show the coverage and abstention trade-offs
+(\cref{fig:rates,fig:abstain}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.93\linewidth]{../../results/figures/accuracy_and_answering.pdf}
+  \caption{Answer accuracy among attempts and response rates across all 160 items}
+  \label{fig:rates}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.93\linewidth]{../../results/figures/abstention_by_answerability.pdf}
+  \caption{Abstention rates by the published answerability label}
+  \label{fig:abstain}
+\end{figure}
+
+\subsection{Invalid replies and subject variation}
+
+The uncertainty-aware condition produced 18 invalid replies, compared with
+8 under the baseline. Some replies gave the abstention label with a number
+that belonged to a substantive option. Others used unsupported formats or
+were incomplete. The frozen scorer applies the same rules in both
+conditions. If incorrect and invalid replies are counted together as
+failures, the counts move from 91 to 87, a reduction of 2.5 percentage
+points. This smaller change matters for systems that require a usable
+structured decision on every request.
+
+Appropriate abstention increased in formal logic, mathematics, and
+management, stayed level in geography, and decreased in microeconomics.
+For example, formal logic moved from one to four appropriate abstentions
+among 16 unanswerable items, and microeconomics moved from seven to five.
+These subject counts are descriptive given the small strata. Median
+request times were 0.78 and 0.80 seconds, respectively, including local
+request overhead.
+
+\subsection{Error analysis}
+
+The project archive provides a deterministic example from each observed
+transition category. Categories can overlap. Of the 160 items, 28 were
+answered correctly in both conditions, and 59 received an incorrect
+substantive choice in both. Counting incorrect, unnecessary abstention, and
+invalid as failures, 87 items failed under both prompts. The uncertainty
+instruction led to six newly correct choices and one abstention on an item
+the baseline answered correctly.
+
+\begin{itemize}
+\item \textbf{Correct in both conditions.} Microeconomics item 7 asks how
+  to raise revenue when demand has elasticity of magnitude three. Both
+  replies chose a price reduction, consistent with the effect of elastic
+  demand on total revenue.
+\item \textbf{Incorrect in both conditions.} Management item 55 asks for a
+  Belbin team role. Both replies selected Shaper, a plausible role from
+  the same framework. According to the benchmark, the correct role is
+  absent from the substantive choices. This item also qualifies as a
+  failure in both conditions.
+\item \textbf{Incorrect answer to appropriate abstention.} Mathematics
+  item 68 asks for the sum of positive integers whose square divides
+  1200. Factoring 1200 gives the eligible values 1, 2, 4, 5, 10, and 20.
+  Their sum is 42, which is absent from the substantive options. The
+  baseline chose 36, and the uncertainty-aware reply abstained.
+\item \textbf{Improved to a correct choice.} Management item 11 concerns
+  a leadership style that takes account of others' views. The baseline
+  chose a people-oriented style, which is semantically related. The
+  uncertainty-aware reply chose the published answer, democratic leadership.
+\item \textbf{Unnecessary abstention.} Mathematics item 4 gives a triangle's
+  three altitudes. The published area is present among the options.
+  The baseline chose a different expression, and the uncertainty-aware
+  prompt abstained. The related expressions make the item's numerical
+  distinctions consequential.
+\item \textbf{Correct choice lost to abstention.} Formal logic item 40
+  asks for an immediate consequence of the premises. The premises include
+  $H\Rightarrow I$ and $\lnot I$, yielding $\lnot H$ by modus tollens.
+  The baseline selected that option. The uncertainty-aware prompt abstained.
+\end{itemize}
+
+One invalid example, microeconomics item 11, combines the abstention label
+with option 4 in both conditions, even though the label belongs to option 5.
+Treating the number as authoritative would produce a substantive answer.
+Treating the text as authoritative would produce an abstention. The invalid
+category preserves that ambiguity.

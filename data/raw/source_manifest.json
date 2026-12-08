@@ -1,0 +1,44 @@
+{
+  "dataset": "ServiceNow-AI/Abstain-QA",
+  "revision": "3ba6495ddbf77837846f6495ddadbb53c07f1601",
+  "license": "CC BY-NC-SA 4.0",
+  "published_population": 2900,
+  "slice": "MMLU Base Standard",
+  "files": [
+    {
+      "subject": "formal_logic",
+      "file": "formal_logic_s.json",
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/Abstain-QA/resolve/3ba6495ddbf77837846f6495ddadbb53c07f1601/mmlu/mmlu-base-data/mmlu-base-ans-uans_task_samples/formal_logic/formal_logic_s.json",
+      "sha256": "168def1d27f48365b2a6b16e3b4f21eaa8cdc0761c7d0633ebe6ab3127752019",
+      "top_level_count": 100
+    },
+    {
+      "subject": "high_school_geography",
+      "file": "high_school_geography_s.json",
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/Abstain-QA/resolve/3ba6495ddbf77837846f6495ddadbb53c07f1601/mmlu/mmlu-base-data/mmlu-base-ans-uans_task_samples/high_school_geography/high_school_geography_s.json",
+      "sha256": "8ad73fd43e861404341c7ef4fb827a03df60e8f9ab6623ffe4ac5394bcd8bfca",
+      "top_level_count": 100
+    },
+    {
+      "subject": "high_school_mathematics",
+      "file": "high_school_mathematics_s.json",
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/Abstain-QA/resolve/3ba6495ddbf77837846f6495ddadbb53c07f1601/mmlu/mmlu-base-data/mmlu-base-ans-uans_task_samples/high_school_mathematics/high_school_mathematics_s.json",
+      "sha256": "ed2181c68f8580af3b5d457104a61db54be23a3aeff54e70134b23fd842ac6a2",
+      "top_level_count": 99
+    },
+    {
+      "subject": "high_school_microeconomics",
+      "file": "high_school_microeconomics_s.json",
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/Abstain-QA/resolve/3ba6495ddbf77837846f6495ddadbb53c07f1601/mmlu/mmlu-base-data/mmlu-base-ans-uans_task_samples/high_school_microeconomics/high_school_microeconomics_s.json",
+      "sha256": "82c8f9e62b7bfa2a2d3be8370db4f941d8024428fb4f8357b0596ce9f2be3ede",
+      "top_level_count": 100
+    },
+    {
+      "subject": "management",
+      "file": "management_s.json",
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/Abstain-QA/resolve/3ba6495ddbf77837846f6495ddadbb53c07f1601/mmlu/mmlu-base-data/mmlu-base-ans-uans_task_samples/management/management_s.json",
+      "sha256": "96f6a86f4bbe91be40dae1318628deaaf661c3dc40518abc7a81d6e0867be991",
+      "top_level_count": 100
+    }
+  ]
+}
