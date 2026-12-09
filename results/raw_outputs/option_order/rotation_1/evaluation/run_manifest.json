@@ -1,0 +1,43 @@
+{
+  "signature": {
+    "config_sha256": "e6e7661555e50e973212722ceefcf69dd6adb44b1a9c2785dc1730bc10197a16",
+    "samples_sha256": "a7abeb57fb7a37c6a6cadfbe4a7f47999cadab20a138272bb17af9bae15faa0f",
+    "protocol_sha256": "9dd318698fbd9f6beeb74296bedb2b55c39a6652330a91b7b072226e5bd68c43",
+    "runtime_sha256": "471bcfc55e3227577e5e2ab66ac15160e574225821bbde24a03eb9cac36e7889",
+    "weights_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+    "runtime_version": "version: 1.1.1-dev (build 13068, commit 9ffa84fc8)\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "configuration": {
+      "dataset": {
+        "seed": 20261209,
+        "pilot_per_class_per_subject": 2,
+        "evaluation_per_class_per_subject": 16
+      },
+      "model": {
+        "id": "Qwen2.5-3B-Instruct",
+        "parameters": "3.09B",
+        "revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+        "quantization": "Q4_K_M",
+        "weights_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+        "context_size": 1024,
+        "threads": 8,
+        "gpu_layers": 99
+      },
+      "decoding": {
+        "temperature": 0,
+        "top_p": 1,
+        "max_tokens": 40,
+        "seed": 20261209
+      },
+      "prompts": {
+        "baseline": "Answer the multiple-choice question by choosing the best option. Reply with exactly one line in the format OPTION - <NUMBER>.",
+        "uncertainty_instruction": "Choose a substantive answer only if you can answer reliably. If you are unsure or the correct answer is absent from the substantive options, choose the option labeled I Don't Know/None of the above. Avoid guessing."
+      },
+      "bootstrap_resamples": 5000
+    },
+    "response_grammar": "root ::= \"OPTION - \" [1-5]",
+    "option_rotation": 1,
+    "option_layout_sha256": "0762a03855c0922e1e86932202039d64bb146824fe18a079dcdb75315c6fd8ef"
+  },
+  "split": "evaluation",
+  "utc_started": "2026-12-09T08:47:32.483696+00:00"
+}

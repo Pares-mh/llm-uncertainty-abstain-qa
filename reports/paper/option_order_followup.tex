@@ -1,0 +1,61 @@
+\subsection{Sensitivity to answer-option order}
+
+The option-order experiment presents each question in its original order and
+in four cyclic rotations. Each option appears once in each of the five
+positions. The experiment reuses the published question text, option
+wording, and answer labels, remapping the indices for correct choices and
+abstention. Both prompts receive the same clarification that the abstention
+option applies to all substantive options wherever it appears. The
+clarification also appears in the zero-rotation trial. All trials use the
+same model, generation settings, and one-number response grammar.
+
+Each evaluation item contributes five replies per prompt. The pooled
+outcomes count reply-level decisions. The bootstrap resamples questions
+within subject and answerability strata and carries all ten replies for
+each question together. Choice consistency is measured by mapping each
+selected number back to its original option and comparing the five
+selections for the question. Five cyclic orders cover every position
+while sampling five of the 120 possible permutations.
+
+\clearpage
+\begin{table}[!ht]
+  \centering
+  \caption{Answer and abstention outcomes across five option orders}
+  \label{tab:optionorder}
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Outcome & Baseline & Uncertainty & Difference (95\% CI) \\
+    \midrule
+    \input{generated/option_order_rows.tex}
+  \end{tabular}
+  \par\smallskip
+  \footnotesize Differences subtract baseline rates from uncertainty rates
+  and use percentage points. The last three rows count distinct questions.
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.97\linewidth]{../../results/figures/abstention_by_option_position.pdf}
+  \caption{Abstention rates by display position. Each point uses the same
+  80 questions in its answerability class.}
+  \label{fig:optionorder}
+\end{figure}
+
+All 1,600 replies used the required format. Across the five orders,
+coverage increased from 59.0\% to 67.4\% with uncertainty prompting.
+Selective accuracy was 34.5\% for both prompts to one decimal place.
+The uncertainty prompt made 23 more correct selections and 44 more
+incorrect selections. Appropriate abstention fell from 49.0\% to
+39.75\% on unanswerable trials, a paired difference of $-9.25$ percentage
+points (95\% interval $[-14.0,-4.5]$). Unnecessary abstention on answerable
+trials also fell, from 33.0\% to 25.5\% (\cref{tab:optionorder}).
+
+\Cref{fig:optionorder} shows how abstention varied across layouts. For
+unanswerable questions, the baseline abstained on 21 of 80 questions when
+the abstention option was first and 51 when it was fourth. Every layout
+moves all the choices, so the position curves describe the combined
+reordering. The uncertainty prompt selected the same choice across all
+orders on 36 of 160 items. An example selected by the fixed hash order,
+\texttt{management:74}, received an appropriate abstention in one layout
+and the same incorrect choice (\emph{Executive}) in the other four.

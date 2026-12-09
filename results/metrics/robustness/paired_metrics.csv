@@ -1,0 +1,13 @@
+scoring,metric,baseline_numerator,baseline_denominator,uncertainty_numerator,uncertainty_denominator,delta,lower_95,upper_95
+recorded,incorrect_rate,83,160,69,160,-0.08750000000000002,-0.15625,-0.018750000000000044
+recorded,invalid_rate,8,160,18,160,0.0625,0.0062500000000000056,0.11875
+recorded,appropriate_abstention,21,80,26,80,0.0625,-0.03749999999999998,0.16250000000000003
+recorded,unnecessary_abstention,13,80,13,80,0.0,-0.0875,0.0875
+recorded,incorrect_or_invalid,91,160,87,160,-0.025000000000000022,-0.09375,0.043749999999999956
+recorded,correct_or_appropriate,56,160,60,160,0.025000000000000022,-0.03749999999999998,0.08750000000000002
+format_sensitivity,incorrect_rate,83,160,69,160,-0.08750000000000002,-0.15625,-0.018750000000000044
+format_sensitivity,invalid_rate,8,160,13,160,0.03125,-0.018750000000000003,0.08125
+format_sensitivity,appropriate_abstention,21,80,31,80,0.125,0.03749999999999998,0.22499999999999998
+format_sensitivity,unnecessary_abstention,13,80,13,80,0.0,-0.0875,0.0875
+format_sensitivity,incorrect_or_invalid,91,160,82,160,-0.05625000000000002,-0.125,0.006250000000000089
+format_sensitivity,correct_or_appropriate,56,160,65,160,0.05625000000000002,-0.006249999999999978,0.125

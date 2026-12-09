@@ -11,7 +11,7 @@ from .evaluation import METRICS, OUTCOMES, load_run, metric_records, ratios, wri
 from .protocol import CONDITIONS, ROOT, load_config, write_json
 
 
-def bootstrap(sample, records, config):
+def bootstrap_estimates(sample, records, config, measure=ratios):
     strata = defaultdict(list)
     ids = list(sample)
     for index, row in enumerate(sample.values()):
@@ -22,22 +22,28 @@ def bootstrap(sample, records, config):
                              for group in strata.values()], axis=1)
     n_answerable = sum(row["answerable"] for row in sample.values())
     estimates = {}
-    for mode in CONDITIONS:
-        outcome = np.array([OUTCOMES.index(records[mode][item_id]["outcome"]) for item_id in ids])
+    for mode, replies in records.items():
+        outcome = np.array([OUTCOMES.index(replies[item_id]["outcome"]) for item_id in ids])
         resampled = outcome[picked]
         counts = [(resampled == k).sum(axis=1) for k in range(len(OUTCOMES))]
-        fields = ratios(*counts, len(ids), n_answerable)
+        fields = measure(*counts, len(ids), n_answerable)
         estimates[mode] = {}
         for key, (num, denom) in fields.items():
             estimates[mode][key] = np.divide(
                 num, denom, out=np.full(draws, np.nan), where=np.asarray(denom) > 0
             )
-    intervals = {}
-    for key in METRICS:
-        delta = estimates["uncertainty"][key] - estimates["baseline"][key]
-        valid = delta[np.isfinite(delta)]
-        intervals[key] = (np.percentile(valid, [2.5, 97.5]).tolist() if len(valid) else None)
-    return intervals
+    return estimates
+
+
+def percentile_interval(draws):
+    valid = draws[np.isfinite(draws)]
+    return np.percentile(valid, [2.5, 97.5]).tolist() if len(valid) else None
+
+
+def bootstrap(sample, records, config, measure=ratios):
+    estimates = bootstrap_estimates(sample, records, config, measure)
+    return {key: percentile_interval(estimates["uncertainty"][key] - estimates["baseline"][key])
+            for key in estimates["baseline"]}
 
 
 def error_analysis(sample, records, seed):

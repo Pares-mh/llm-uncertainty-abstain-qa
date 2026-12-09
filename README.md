@@ -1,4 +1,4 @@
-# Evaluating Uncertainty Awareness in Large Language Models
+# Evaluating Uncertainty Awareness in Large Language Models: A Study of Answer Accuracy and Abstention
 
 Md Pares Mahmud · Sichuan University · Software Engineering  
 Software Technology individual course project
@@ -25,6 +25,54 @@ abstention, alongside more invalid replies. The estimated increase in
 appropriate abstention was 6.25 percentage points with a 95% paired bootstrap
 interval from −3.75 to 16.25 points. Counting incorrect and invalid replies
 together gives 91 failures under the baseline and 87 with the new instruction.
+The paired difference for that combined outcome was −2.5 percentage points
+(95% interval −9.4 to +4.4).
+
+An exploratory format audit found five clear abstentions among the 18 invalid
+uncertainty-aware replies. Eleven gave an option number that conflicted with the
+option text. Counting the five clear replies as abstentions in a sensitivity
+check gives 31 appropriate abstentions out of 80 for the uncertainty-aware
+condition, compared with 21 for the baseline. [Reply-level audit](results/metrics/robustness/invalid_reply_audit.csv) ·
+[Paired estimates](results/metrics/robustness/paired_metrics.csv)
+
+### Structured-response follow-up
+
+The follow-up repeats both prompts on the same questions with a llama.cpp
+grammar that permits exactly one response in the form `OPTION - 1` through
+`OPTION - 5`. Every option remains available, including the published
+abstention option. The model, prompts, item order, and other decoding settings
+match the original experiment. [Grammar documentation](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md)
+
+All 320 follow-up replies matched the required format. Under structured
+decoding, the baseline and uncertainty-aware prompts produced **38 and 46
+correct answers**, **95 and 85 incorrect answers**, and **17 and 20 appropriate
+abstentions**, respectively. The increase in appropriate abstention remained
+uncertain. [Comparison figure](results/figures/structured_prompt_effects.png)
+
+Both decoding policies use the same questions, so the paired bootstrap keeps
+all four replies for each question together and samples within the original
+subject and answerability strata. The contrast `change_in_prompt_effect`
+measures how the difference between the two prompts changes when restricted
+to a numbered response. [Structured results](results/metrics/structured/evaluation/metrics.csv) ·
+[Paired contrasts](results/metrics/structured/evaluation/paired_contrasts.csv)
+
+### Answer-option order
+
+Each held-out item was presented in five cyclic orders so that every choice
+appeared once in each position. Both prompts used the same clarification
+that the abstention choice refers to all substantive options wherever it
+appears. The analysis compares accuracy and abstention across orders and
+checks whether the same option text is selected each time.
+
+All 1,600 replies used the exact format. The uncertainty-aware prompt increased
+coverage from **59.0% to 67.4%**, with accuracy among attempted answers at
+**34.5%** for both prompts. Appropriate abstention fell from **49.0% to
+39.75%** across layouts. The same choice was selected in all five orders
+on 38 of 160 questions under baseline and 36 under uncertainty prompting.
+[Pooled metrics](results/metrics/option_order/evaluation/pooled_metrics.csv) ·
+[Paired effects](results/metrics/option_order/evaluation/paired_effects.csv) ·
+[Position figure](results/figures/abstention_by_option_position.png) ·
+[Per-question choices](results/metrics/option_order/evaluation/per_item_stability.csv)
 
 [Read the course paper](reports/Abstain_QA_Report.pdf) ·
 [View all metrics](results/metrics/evaluation/metrics.csv) ·
@@ -54,6 +102,9 @@ python -B -m unittest discover -s tests -v
 python -B -m src.dataset_loader
 python -B -m src.analysis --split pilot
 python -B -m src.analysis --split evaluation
+python -B -m src.robustness
+python -B -m src.structured --split evaluation
+python -B -m src.option_order --split evaluation
 ~~~
 
 The analysis verifies the raw configuration, exact prompts, sample IDs,
@@ -62,6 +113,16 @@ has 20 questions, and the held-out evaluation has 160. The pilot_format_check
 folder preserves the initial pilot results under the stricter scorer. The final
 scorer also recognizes matching option text and the full abstention label.
 The validated pilot and the held-out experiment use this scorer.
+
+The robustness command audits invalid held-out replies and repeats the paired
+bootstrap with a narrow formatting rule for explicit abstentions. Conflicting,
+truncated, and unresolved replies remain invalid under that rule. The
+exploratory results are saved in results/metrics/robustness.
+
+The option-order analysis verifies the rotated prompts and remapped labels
+for every saved response. Its bootstrap keeps all ten replies for a question
+together. The item-level CSV maps each selected number back to the original
+choice so consistency is based on choice text.
 
 ## Re-run model inference
 
@@ -81,11 +142,31 @@ python -B -m experiments.run --split evaluation --condition baseline --output re
 python -B -m experiments.run --split evaluation --condition uncertainty --output replay
 ~~~
 
-To re-score a replay, place its split directories inside results/raw_outputs
-in a separate project copy. Each split records its run signature. An interrupted
+To collect the structured-response follow-up, append `--structured` to the runner. By default it
+writes to the structured subdirectory of results/raw_outputs. A fresh run can
+use an alternate output directory for each decoding policy.
+
+To re-score a replay, place the unconstrained splits inside results/raw_outputs
+and the structured splits inside results/raw_outputs/structured in a separate
+project copy. Each split records its run signature. An interrupted
 run can resume from complete saved records with the same configuration. If an
 abrupt termination leaves a .run-lock directory, remove that empty lock once
 the prior process has stopped.
+
+To regenerate the answer-option order experiment, run all five rotations for
+the pilot and evaluation splits. The runner saves each rotation in its own
+directory under results/raw_outputs/option_order.
+
+~~~powershell
+foreach ($split in 'pilot', 'evaluation') {
+    foreach ($rotation in 0..4) {
+        python -B -m experiments.run --split $split --structured --option-rotation $rotation
+        if ($LASTEXITCODE) { throw "Option-order run failed." }
+    }
+    python -B -m src.option_order --split $split
+    if ($LASTEXITCODE) { throw "Option-order analysis failed." }
+}
+~~~
 
 ## Metrics
 

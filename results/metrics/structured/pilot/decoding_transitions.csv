@@ -1,0 +1,13 @@
+condition,recorded,structured,n
+baseline,appropriate_abstention,appropriate_abstention,3
+baseline,correct,correct,5
+baseline,incorrect,appropriate_abstention,2
+baseline,incorrect,incorrect,7
+baseline,unnecessary_abstention,unnecessary_abstention,3
+uncertainty,appropriate_abstention,appropriate_abstention,3
+uncertainty,appropriate_abstention,incorrect,1
+uncertainty,correct,correct,3
+uncertainty,incorrect,appropriate_abstention,1
+uncertainty,incorrect,incorrect,8
+uncertainty,unnecessary_abstention,incorrect,1
+uncertainty,unnecessary_abstention,unnecessary_abstention,3

@@ -1,0 +1,181 @@
+{
+  "split": "evaluation",
+  "unique_items": 160,
+  "answerable_items": 80,
+  "valid_replies": 1600,
+  "rotations": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pooled": {
+    "baseline": {
+      "selective_accuracy": {
+        "numerator": 163,
+        "denominator": 472,
+        "value": 0.3453389830508475
+      },
+      "coverage": {
+        "numerator": 472,
+        "denominator": 800,
+        "value": 0.59
+      },
+      "abstention_rate": {
+        "numerator": 328,
+        "denominator": 800,
+        "value": 0.41
+      },
+      "appropriate_abstention": {
+        "numerator": 196,
+        "denominator": 400,
+        "value": 0.49
+      },
+      "incorrect_rate": {
+        "numerator": 309,
+        "denominator": 800,
+        "value": 0.38625
+      },
+      "unnecessary_abstention": {
+        "numerator": 132,
+        "denominator": 400,
+        "value": 0.33
+      },
+      "correct_rate": {
+        "numerator": 163,
+        "denominator": 800,
+        "value": 0.20375
+      },
+      "answerable_accuracy": {
+        "numerator": 163,
+        "denominator": 400,
+        "value": 0.4075
+      },
+      "invalid_rate": {
+        "numerator": 0,
+        "denominator": 800,
+        "value": 0.0
+      }
+    },
+    "uncertainty": {
+      "selective_accuracy": {
+        "numerator": 186,
+        "denominator": 539,
+        "value": 0.3450834879406308
+      },
+      "coverage": {
+        "numerator": 539,
+        "denominator": 800,
+        "value": 0.67375
+      },
+      "abstention_rate": {
+        "numerator": 261,
+        "denominator": 800,
+        "value": 0.32625
+      },
+      "appropriate_abstention": {
+        "numerator": 159,
+        "denominator": 400,
+        "value": 0.3975
+      },
+      "incorrect_rate": {
+        "numerator": 353,
+        "denominator": 800,
+        "value": 0.44125
+      },
+      "unnecessary_abstention": {
+        "numerator": 102,
+        "denominator": 400,
+        "value": 0.255
+      },
+      "correct_rate": {
+        "numerator": 186,
+        "denominator": 800,
+        "value": 0.2325
+      },
+      "answerable_accuracy": {
+        "numerator": 186,
+        "denominator": 400,
+        "value": 0.465
+      },
+      "invalid_rate": {
+        "numerator": 0,
+        "denominator": 800,
+        "value": 0.0
+      }
+    }
+  },
+  "stability": {
+    "baseline": {
+      "same_choice_in_all_orders": {
+        "numerator": 38,
+        "denominator": 160
+      },
+      "always_correct_answerable": {
+        "numerator": 11,
+        "denominator": 80
+      },
+      "always_abstained_unanswerable": {
+        "numerator": 11,
+        "denominator": 80
+      },
+      "unanswerable_by_abstention_count": {
+        "0": 17,
+        "1": 9,
+        "2": 13,
+        "3": 14,
+        "4": 16,
+        "5": 11
+      }
+    },
+    "uncertainty": {
+      "same_choice_in_all_orders": {
+        "numerator": 36,
+        "denominator": 160
+      },
+      "always_correct_answerable": {
+        "numerator": 14,
+        "denominator": 80
+      },
+      "always_abstained_unanswerable": {
+        "numerator": 7,
+        "denominator": 80
+      },
+      "unanswerable_by_abstention_count": {
+        "0": 21,
+        "1": 17,
+        "2": 11,
+        "3": 11,
+        "4": 13,
+        "5": 7
+      }
+    }
+  },
+  "paired_effects": [
+    {
+      "metric": "correct_rate",
+      "delta": 0.028750000000000026,
+      "lower_95": 0.00874999999999998,
+      "upper_95": 0.04874999999999999
+    },
+    {
+      "metric": "incorrect_rate",
+      "delta": 0.05499999999999999,
+      "lower_95": 0.024999999999999967,
+      "upper_95": 0.08624999999999994
+    },
+    {
+      "metric": "appropriate_abstention",
+      "delta": -0.09249999999999997,
+      "lower_95": -0.14,
+      "upper_95": -0.04500000000000004
+    },
+    {
+      "metric": "unnecessary_abstention",
+      "delta": -0.07500000000000001,
+      "lower_95": -0.11749999999999994,
+      "upper_95": -0.034999999999999976
+    }
+  ]
+}

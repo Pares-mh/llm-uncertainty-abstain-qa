@@ -55,13 +55,21 @@ The grouped plots show the coverage and abstention trade-offs
 \subsection{Invalid replies and subject variation}
 
 The uncertainty-aware condition produced 18 invalid replies, compared with
-8 under the baseline. Some replies gave the abstention label with a number
-that belonged to a substantive option. Others used unsupported formats or
-were incomplete. The frozen scorer applies the same rules in both
-conditions. If incorrect and invalid replies are counted together as
-failures, the counts move from 91 to 87, a reduction of 2.5 percentage
-points. This smaller change matters for systems that require a usable
-structured decision on every request.
+8 under the baseline. If incorrect and invalid replies are counted
+together, the total changes from 91 to 87. The paired difference was
+$-2.5$ percentage points, with a 95\% bootstrap interval from $-9.4$ to
+$+4.4$ points. The data leave the direction of this combined effect
+uncertain.
+
+An exploratory audit classified the 26 invalid replies by response format.
+The option number and text conflicted in 5 baseline and 11
+uncertainty-aware replies. Another five uncertainty-aware replies expressed
+clear abstentions in formats the frozen scorer did not recognize. Counting
+only these five replies as abstentions in a sensitivity check raises
+appropriate abstention from 26 to 31 of 80 unanswerable items in that
+condition. The baseline stays at 21. The sensitivity check uses a rule
+defined after inspecting the held-out replies, so its estimate is
+exploratory. The reply-level audit records each classification.
 
 Appropriate abstention increased in formal logic, mathematics, and
 management, stayed level in geography, and decreased in microeconomics.

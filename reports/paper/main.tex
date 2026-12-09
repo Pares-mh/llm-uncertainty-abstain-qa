@@ -32,7 +32,9 @@ uncertainty-aware prompt on the same questions in Abstain-QA. The model,
 decoder, answer choices, and scorer are fixed. The analysis tests whether the
 instruction changes appropriate abstention on unanswerable items, and
 whether any reduction in incorrect answers comes with unnecessary
-abstention or a loss of correct answers.
+abstention or a loss of correct answers. Follow-up experiments test
+the effect of requiring a single option number and rotating the answer
+choices across all five display positions.
 
 Uncertainty awareness is used here as a behavioral term. The observable
 decision is whether the model selects a substantive option or the supplied
@@ -59,6 +61,11 @@ includes several abstention clauses and elicitation regimes. The course
 study uses their published data and isolates a single added instruction on
 one local checkpoint. Its contribution is a documented, reproducible
 comparison for this particular model and filtered sample. \cite{madhusudhan2025}
+
+Pezeshkpour and Hruschka show that changing the display order of multiple-choice
+options can change model selections. The order experiment applies that question
+to abstention and measures whether the prompt effect persists when every
+choice appears in each position. \cite{pezeshkpour2024}
 
 Uncertainty can also be studied through confidence scores. Xiong et al.
 evaluate verbalized confidence and find overconfidence in several tasks.
@@ -181,7 +188,8 @@ held-out inference. Pilot runs are archived separately from the reported
 evaluation.
 
 \input{results_body}
-\clearpage
+\input{structured_followup}
+\input{option_order_followup}
 \input{conclusion}
 
 \clearpage

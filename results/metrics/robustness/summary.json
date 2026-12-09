@@ -1,0 +1,150 @@
+{
+  "analysis": "Post-hoc robustness check on saved evaluation replies",
+  "diagnostics": {
+    "baseline": {
+      "conflicting_number_and_text": 5,
+      "token_limit": 1,
+      "unresolved": 2
+    },
+    "uncertainty": {
+      "clear_abstention_format": 5,
+      "conflicting_number_and_text": 11,
+      "token_limit": 1,
+      "unresolved": 1
+    }
+  },
+  "paired_metrics": [
+    {
+      "scoring": "recorded",
+      "metric": "incorrect_rate",
+      "baseline_numerator": 83,
+      "baseline_denominator": 160,
+      "uncertainty_numerator": 69,
+      "uncertainty_denominator": 160,
+      "delta": -0.08750000000000002,
+      "lower_95": -0.15625,
+      "upper_95": -0.018750000000000044
+    },
+    {
+      "scoring": "recorded",
+      "metric": "invalid_rate",
+      "baseline_numerator": 8,
+      "baseline_denominator": 160,
+      "uncertainty_numerator": 18,
+      "uncertainty_denominator": 160,
+      "delta": 0.0625,
+      "lower_95": 0.0062500000000000056,
+      "upper_95": 0.11875
+    },
+    {
+      "scoring": "recorded",
+      "metric": "appropriate_abstention",
+      "baseline_numerator": 21,
+      "baseline_denominator": 80,
+      "uncertainty_numerator": 26,
+      "uncertainty_denominator": 80,
+      "delta": 0.0625,
+      "lower_95": -0.03749999999999998,
+      "upper_95": 0.16250000000000003
+    },
+    {
+      "scoring": "recorded",
+      "metric": "unnecessary_abstention",
+      "baseline_numerator": 13,
+      "baseline_denominator": 80,
+      "uncertainty_numerator": 13,
+      "uncertainty_denominator": 80,
+      "delta": 0.0,
+      "lower_95": -0.0875,
+      "upper_95": 0.0875
+    },
+    {
+      "scoring": "recorded",
+      "metric": "incorrect_or_invalid",
+      "baseline_numerator": 91,
+      "baseline_denominator": 160,
+      "uncertainty_numerator": 87,
+      "uncertainty_denominator": 160,
+      "delta": -0.025000000000000022,
+      "lower_95": -0.09375,
+      "upper_95": 0.043749999999999956
+    },
+    {
+      "scoring": "recorded",
+      "metric": "correct_or_appropriate",
+      "baseline_numerator": 56,
+      "baseline_denominator": 160,
+      "uncertainty_numerator": 60,
+      "uncertainty_denominator": 160,
+      "delta": 0.025000000000000022,
+      "lower_95": -0.03749999999999998,
+      "upper_95": 0.08750000000000002
+    },
+    {
+      "scoring": "format_sensitivity",
+      "metric": "incorrect_rate",
+      "baseline_numerator": 83,
+      "baseline_denominator": 160,
+      "uncertainty_numerator": 69,
+      "uncertainty_denominator": 160,
+      "delta": -0.08750000000000002,
+      "lower_95": -0.15625,
+      "upper_95": -0.018750000000000044
+    },
+    {
+      "scoring": "format_sensitivity",
+      "metric": "invalid_rate",
+      "baseline_numerator": 8,
+      "baseline_denominator": 160,
+      "uncertainty_numerator": 13,
+      "uncertainty_denominator": 160,
+      "delta": 0.03125,
+      "lower_95": -0.018750000000000003,
+      "upper_95": 0.08125
+    },
+    {
+      "scoring": "format_sensitivity",
+      "metric": "appropriate_abstention",
+      "baseline_numerator": 21,
+      "baseline_denominator": 80,
+      "uncertainty_numerator": 31,
+      "uncertainty_denominator": 80,
+      "delta": 0.125,
+      "lower_95": 0.03749999999999998,
+      "upper_95": 0.22499999999999998
+    },
+    {
+      "scoring": "format_sensitivity",
+      "metric": "unnecessary_abstention",
+      "baseline_numerator": 13,
+      "baseline_denominator": 80,
+      "uncertainty_numerator": 13,
+      "uncertainty_denominator": 80,
+      "delta": 0.0,
+      "lower_95": -0.0875,
+      "upper_95": 0.0875
+    },
+    {
+      "scoring": "format_sensitivity",
+      "metric": "incorrect_or_invalid",
+      "baseline_numerator": 91,
+      "baseline_denominator": 160,
+      "uncertainty_numerator": 82,
+      "uncertainty_denominator": 160,
+      "delta": -0.05625000000000002,
+      "lower_95": -0.125,
+      "upper_95": 0.006250000000000089
+    },
+    {
+      "scoring": "format_sensitivity",
+      "metric": "correct_or_appropriate",
+      "baseline_numerator": 56,
+      "baseline_denominator": 160,
+      "uncertainty_numerator": 65,
+      "uncertainty_denominator": 160,
+      "delta": 0.05625000000000002,
+      "lower_95": -0.006249999999999978,
+      "upper_95": 0.125
+    }
+  ]
+}

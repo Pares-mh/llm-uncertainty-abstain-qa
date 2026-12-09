@@ -1,22 +1,21 @@
 \section{Conclusion and Future Work}
 
-Under the uncertainty-aware prompt, Qwen2.5-3B-Instruct selected fewer
-incorrect answers and abstained appropriately on five more unanswerable
-items. The estimated change in appropriate abstention was imprecise, and
-the increase in invalid outputs accompanied the reduction in incorrect
-answers. Comparable counts of correct answers and unnecessary abstentions
-show that the added instruction affected the output mix more clearly
-than it improved overall accuracy.
+In the original run, the uncertainty-aware prompt reduced incorrect
+answers while increasing invalid replies. The interval for those outcomes
+combined included zero. Conflicting numbers and text accounted for most
+invalid replies. Structured decoding produced valid replies throughout,
+and the uncertainty-aware prompt yielded eight more correct answers than
+the baseline. The increase in appropriate abstention remained uncertain.
 
-The study concerns one quantized checkpoint and one balanced subset of
-five MMLU subjects. Filtering repeated options changes the composition of
-the released set, so the results apply to the eligible subset. Because
-the dataset labels answerability relative to given options, appropriate
-abstention can reflect noticing that the right answer is absent.
-The experiment observes response behavior under these prompts.
-Pretraining exposure to the source questions is unknown.
+Across five option orders, the uncertainty-aware prompt answered more
+often, with virtually equal accuracy among attempted answers. It also
+abstained less often on unanswerable items. Both prompts changed their
+selected choice on most questions after reordering. These findings show
+that the measured trade-off depends on how the choices are presented.
 
-Future work could vary the model or the prevalence of unanswerable items
-and test a structured decoder that prevents contradictory number-and-text
-responses. A separately designed evaluation could test open-ended
-questions or collect confidence scores for calibration.
+The study used one quantized checkpoint and one filtered, balanced
+subset of five MMLU subjects. Abstention may reflect recognition that the
+correct option is absent. The experiments reused the same items, and pretraining
+exposure to those items is unknown. Future evaluations could test an
+independent sample and additional models. Separate experiments could
+measure calibration using recorded confidence scores.

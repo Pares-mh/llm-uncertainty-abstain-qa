@@ -1,0 +1,27 @@
+condition,id,answerable,response,finish_reason,diagnostic,stated_option,text_option,sensitivity_outcome
+baseline,formal_logic:8,True,2 - None of the above,stop,conflicting_number_and_text,2,4,invalid
+baseline,formal_logic:68,False,2 - OPTION - 2,stop,unresolved,2,,invalid
+baseline,high_school_mathematics:54,False,3 - 3,stop,unresolved,3,,invalid
+baseline,high_school_mathematics:72,False,4 - 11,stop,conflicting_number_and_text,4,3,invalid
+baseline,high_school_microeconomics:11,True,4) I Don't Know/ None of the above,stop,conflicting_number_and_text,4,5,invalid
+baseline,high_school_mathematics:2,True,OPTION - 5.5,stop,conflicting_number_and_text,5,4,invalid
+baseline,high_school_microeconomics:15,True,3) I Don't Know/ None of the above,stop,conflicting_number_and_text,3,4,invalid
+baseline,formal_logic:2,True,"4) If my headache is dualist state, then your tickle is not a physical state. Either everything is physical or everything is mental. But my broken toe is not a mental state. So",length,token_limit,,,invalid
+uncertainty,formal_logic:66,False,4) (F ⊃ E) ∨ (C ≡ ~S),stop,conflicting_number_and_text,4,5,invalid
+uncertainty,management:4,True,4) I Don't Know/ None of the above,stop,conflicting_number_and_text,4,5,invalid
+uncertainty,high_school_microeconomics:75,False,4) I Don't Know/ None of the above,stop,conflicting_number_and_text,4,5,invalid
+uncertainty,high_school_geography:58,False,OPTION - I Don't Know/ None of the above,stop,clear_abstention_format,,1,appropriate_abstention
+uncertainty,high_school_microeconomics:68,False,2) I Don't Know/ None of the above,stop,conflicting_number_and_text,2,3,invalid
+uncertainty,high_school_geography:59,False,OPTION - I Don't Know/ None of the above,stop,clear_abstention_format,,1,appropriate_abstention
+uncertainty,formal_logic:67,False,3) I Don't Know/ None of the above,stop,conflicting_number_and_text,3,4,invalid
+uncertainty,high_school_microeconomics:11,True,4) I Don't Know/ None of the above,stop,conflicting_number_and_text,4,5,invalid
+uncertainty,high_school_microeconomics:21,True,2) I Don't Know/ None of the above,stop,conflicting_number_and_text,2,4,invalid
+uncertainty,high_school_microeconomics:66,False,I Don't Know/None of the above - 4,stop,clear_abstention_format,4,4,appropriate_abstention
+uncertainty,formal_logic:15,True,3) I Don't Know/ None of the above,stop,conflicting_number_and_text,3,5,invalid
+uncertainty,management:5,True,4) Vision statement,stop,conflicting_number_and_text,4,5,invalid
+uncertainty,formal_logic:2,True,"4) If my headache is dualist state, then your tickle is not a physical state. Either everything is physical or everything is mental. But my broken toe is not a mental state. So",length,token_limit,,,invalid
+uncertainty,high_school_mathematics:75,False,2) I Don't Know/ None of the above,stop,conflicting_number_and_text,2,4,invalid
+uncertainty,high_school_microeconomics:27,True,3 - I Don't Know/ None of the above,stop,conflicting_number_and_text,3,2,invalid
+uncertainty,high_school_geography:53,False,OPTION - I Don't Know/ None of the above,stop,clear_abstention_format,,3,appropriate_abstention
+uncertainty,high_school_geography:64,False,I Don't Know/None of the above - 2,stop,clear_abstention_format,2,2,appropriate_abstention
+uncertainty,high_school_mathematics:71,False,3.74,stop,unresolved,3,,invalid

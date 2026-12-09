@@ -3,6 +3,7 @@
 import contextlib
 import json
 from pathlib import Path
+import re
 import socket
 import subprocess
 import time
@@ -14,6 +15,8 @@ from .protocol import ROOT
 TOOLS = ROOT.parent / ".project-tools"
 DEFAULT_SERVER = TOOLS / "llama" / "llama-server.exe"
 DEFAULT_WEIGHTS = TOOLS / "models" / "qwen2.5-3b-instruct-q4_k_m.gguf"
+OPTION_GRAMMAR = 'root ::= "OPTION - " [1-5]'
+OPTION_RECORD = re.compile(r"OPTION - [1-5]")
 
 
 def request_json(url, payload=None, timeout=90):
@@ -30,7 +33,7 @@ def runtime_version(server):
 
 
 @contextlib.contextmanager
-def serve(server: Path, weights: Path, model: dict, log_path: Path):
+def serve(server: Path, weights: Path, model: dict, log_path: Path, grammar=None):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -41,6 +44,8 @@ def serve(server: Path, weights: Path, model: dict, log_path: Path):
         "-c", str(model["context_size"]), "-np", "1",
         "-t", str(model["threads"]), "-ngl", str(model["gpu_layers"]),
     ]
+    if grammar is not None:
+        command.extend(("--grammar", grammar))
     with log_path.open("ab") as log:
         process = subprocess.Popen(
             command, stdout=log, stderr=subprocess.STDOUT,

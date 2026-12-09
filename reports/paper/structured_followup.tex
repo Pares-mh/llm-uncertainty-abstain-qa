@@ -1,0 +1,61 @@
+\subsection{Follow-up with structured decoding}
+
+The format audit motivated a follow-up that constrained the generated
+response to the literal prefix \texttt{OPTION - } followed by a single
+digit from 1 to 5. The model still chose among all options, including the
+original abstention option. The same checkpoint, runtime, prompts, item
+order, and sampling settings were used. Only the llama.cpp response grammar
+was added. A 20-item pilot verified the format before the 160-item evaluation.
+\cite{llamagrammar}
+
+Each item has four observations across two prompts and two decoding
+policies. The analysis uses the same 5,000 stratified bootstrap draws for
+all four observations. In addition to comparing the prompts within each
+policy, it estimates the difference between those prompt effects. The
+follow-up reuses the evaluation items, so the intervals describe variation
+on the benchmark sample.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Held-out outcomes with and without structured decoding}
+  \label{tab:structured}
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{Unconstrained} & \multicolumn{2}{c}{Structured} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Outcome & Baseline & Uncertainty & Baseline & Uncertainty \\
+    \midrule
+    \input{generated/structured_rows.tex}
+  \end{tabular}
+\end{table}
+
+All 320 follow-up replies matched the required format. Under structured
+decoding, the uncertainty-aware prompt increased correct answers from 38
+to 46 and reduced incorrect answers from 95 to 85
+(\cref{tab:structured}). The paired differences across all items were
+$+5.0$ percentage points for correct answers (95\% interval $[1.25,8.75]$)
+and $-6.25$ points for incorrect answers (95\% interval $[-11.88,-1.25]$).
+Appropriate abstention increased from 17 to 20 among 80 unanswerable
+items. The corresponding interval, $[-2.50,11.25]$ points, included zero.
+
+The prompt effect on correct answers was 5.63 percentage points larger
+under structured decoding than under unconstrained decoding (95\%
+interval $[1.88,10.00]$). The change in the prompt effect on appropriate
+abstention was $-2.50$ points (95\% interval $[-12.50,7.50]$).
+\Cref{fig:structured} shows the paired estimates under both policies.
+The grammar changed the set of responses that could be generated.
+For example, 10 of the 26 appropriate abstentions under the unconstrained
+uncertainty-aware prompt became incorrect choices when the same prompt
+used structured decoding. The follow-up therefore captures changes in
+choices as well as improvements in format compliance.
+
+\clearpage
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.97\linewidth]{../../results/figures/structured_prompt_effects.pdf}
+  \caption{Paired prompt contrasts and 95\% bootstrap intervals.
+  Abstention outcomes use their answerability-specific denominators.}
+  \label{fig:structured}
+\end{figure}
